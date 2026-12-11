@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tsol — Punto de Venta y Gestión Offline-First</title>
+  <style>
+    :root { --bg: #0b0d10; --card: #14181f; --border: #242b35; --text: #eef2f6; --muted: #94a3b8; --accent: #22c55e; --accent-hover: #16a34a; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 920px; margin: 0 auto; padding: 48px 20px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 40px; border-bottom: 1px solid var(--border); }
+    .brand { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.08em; }
+    .badge { font-size: 0.8rem; background: #1e293b; color: #38bdf8; padding: 4px 10px; border-radius: 999px; font-weight: 600; }
+    .hero { padding: 56px 0 40px; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin-bottom: 18px; }
+    .lead { font-size: 1.15rem; color: var(--muted); max-width: 680px; margin-bottom: 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-block; padding: 14px 22px; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.95rem; cursor: pointer; border: none; }
+    .btn-primary { background: var(--accent); color: #052e16; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin: 40px 0; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 22px; }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+    .pricing { background: var(--card); border: 1px solid var(--accent); border-radius: 12px; padding: 32px; margin: 48px 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
+    .price { font-size: 2.5rem; font-weight: 800; }
+    .price span { font-size: 1rem; color: var(--muted); font-weight: 400; }
+    .downloads { margin: 48px 0; }
+    .downloads h2, .terms h2 { font-size: 1.4rem; margin-bottom: 16px; }
+    .dl-list { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+    .note { font-size: 0.85rem; color: var(--muted); }
+    .terms { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+    .terms h3 { color: var(--text); font-size: 0.95rem; margin: 16px 0 6px; }
+    footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">Tsol</div>
+      <span class="badge">v2.3.9 Disponible</span>
+    </header>
+
+    <section class="hero">
+      <h1>Tu caja nunca se detiene, aunque se caiga el internet.</h1>
+      <p class="lead">
+        Sistema de Punto de Venta (POS) y Gestión Administrativa <strong>offline-first</strong> para comercios en México.
+        Controla ventas, inventario, cortes de caja y facturación CFDI 4.0 desde tu equipo local con sincronización segura a la nube.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://wa.me/523141444696?text=Hola%2C%20me%20interesa%20activar%20Tsol%20para%20mi%20negocio." target="_blank" rel="noopener">
+          Activar licencia por WhatsApp
+        </a>
+        <a class="btn btn-secondary" href="#descargas">Descargar instalador v2.3.9</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>100% Offline-First</h3>
+        <p>Ventas, inventario y cola de sincronización en una sola transacción local (SQLite). Al volver el internet, sube todo sin duplicar ventas.</p>
+      </div>
+      <div class="card">
+        <h3>Control de Caja y Auditoría</h3>
+        <p>Cortes de turno (Corte Z), devoluciones, cuentas por cobrar (CxC), comisiones de piso y exportación contable mensual.</p>
+      </div>
+      <div class="card">
+        <h3>CFDI 4.0 e Impresión Nativa</h3>
+        <p>Facturación electrónica integrada e impresión térmica directa para tickets (ESC/POS) y etiquetas QR o códigos de barras (TSPL).</p>
+      </div>
+    </section>
+
+    <section class="pricing">
+      <div>
+        <div class="badge" style="display:inline-block;margin-bottom:8px;">Plan de Lanzamiento</div>
+        <div class="price">$735 <span>MXN / mes</span></div>
+        <p class="note">Incluye licencia de uso, sincronización en la nube, actualizaciones OTA y soporte remoto por WhatsApp.</p>
+      </div>
+      <a class="btn btn-primary" href="https://wa.me/523141444696?text=Hola%2C%20quiero%20contratar%20el%20plan%20de%20lanzamiento%20de%20Tsol%20(%24735%2Fmes)." target="_blank" rel="noopener">
+        Contratar ahora (314 144 4696)
+      </a>
+    </section>
+
+    <section id="descargas" class="downloads">
+      <h2>Descarga Tsol v2.3.9</h2>
+      <div class="dl-list">
+        <a class="btn btn-secondary" href="https://github.com/LeoDDV444/HADES_ERP_Releases/releases/download/v2.3.9/Tsol-Setup-2.3.9.exe">
+          Windows 64-bit (.exe)
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/LeoDDV444/HADES_ERP_Releases/releases/download/v2.3.9/Tsol-2.3.9-amd64.deb">
+          Linux Debian/Ubuntu/Mint (.deb)
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/LeoDDV444/HADES_ERP_Releases/releases/download/v2.3.9/Tsol-2.3.9-x86_64.AppImage">
+          Linux Portable (.AppImage)
+        </a>
+      </div>
+      <p class="note">¿Algún enlace no funciona? Consulta todas las descargas en la <a href="https://github.com/LeoDDV444/HADES_ERP_Releases/releases/latest" target="_blank" rel="noopener">última versión publicada</a>.</p>
+      <p class="note">
+        Nota Windows: Si SmartScreen muestra advertencia de editor desconocido, haz clic en <strong>Más información → Ejecutar de todas formas</strong>.
+        Requisitos: Windows 10/11 o Linux 64-bit, 4 GB RAM, 500 MB en disco.
+      </p>
+    </section>
+
+    <section id="terminos" class="terms">
+      <h2>Términos y Condiciones de Licencia de Uso</h2>
+      <h3>1. Licencia</h3>
+      <p>Tsol se otorga bajo licencia de uso limitada, no exclusiva, intransferible y revocable conforme al plan contratado. Queda prohibida la ingeniería inversa, descompilación o reventa del software.</p>
+      <h3>2. Pago y Suspensión</h3>
+      <p>El acceso a servicios en la nube, sincronización, actualizaciones y soporte está sujeto al pago puntual de la mensualidad vigente. Tras 7 días naturales de atraso, los servicios en línea podrán suspenderse, conservando el cliente 30 días para solicitar la exportación de sus datos locales.</p>
+      <h3>3. Deslinde Fiscal y Operativo</h3>
+      <p>El software es una herramienta tecnológica de apoyo. El cliente es el único responsable de la veracidad de precios, impuestos, timbrado CFDI 4.0 y declaraciones ante el SAT. El proveedor no presta servicios contables ni responde por multas o errores de captura.</p>
+      <h3>4. Respaldos y Hardware</h3>
+      <p>La integridad del equipo de cómputo, red local, impresoras y protección contra virus es responsabilidad del cliente. El proveedor no garantiza la recuperación de datos locales no sincronizados ante fallas de disco duro, robo o formateo.</p>
+      <h3>5. Límite de Responsabilidad</h3>
+      <p>El software se entrega "tal cual". La responsabilidad económica máxima acumulada del proveedor ante cualquier reclamación comprobada se limita estrictamente al monto pagado por el cliente durante el último mes de servicio. Jurisdicción: Manzanillo, Colima, México.</p>
+    </section>
+
+    <footer>
+      <span>© 2026 Tsol — Manzanillo, Colima, México</span>
+      <span>Soporte y Ventas: +52 314 144 4696</span>
+    </footer>
+  </div>
+</body>
+</html>
