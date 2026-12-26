@@ -58,6 +58,33 @@
     .note { font-size: 0.85rem; color: var(--muted); }
     .terms { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
     .terms h3 { color: var(--text); font-size: 0.95rem; margin: 16px 0 6px; }
+    html { scroll-behavior: smooth; }
+    [id] { scroll-margin-top: 24px; }
+    img { max-width: 100%; height: auto; display: block; }
+    .window { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+    .window-bar { display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--border); background: #10141a; }
+    .window-bar i { width: 10px; height: 10px; border-radius: 50%; background: #334155; }
+    .window img { width: 100%; cursor: zoom-in; }
+    .caption { font-size: 0.88rem; color: var(--muted); margin-top: 12px; }
+    .hero-shot { margin-top: 36px; }
+    .showcase { margin: 56px 0; }
+    .showcase > h2 { font-size: 1.4rem; margin-bottom: 6px; }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 20px 0 16px; }
+    .tab { background: var(--card); color: var(--muted); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; text-align: center; }
+    .tab:hover { color: var(--text); border-color: var(--muted); }
+    .tab[aria-selected="true"] { color: #052e16; background: var(--accent); border-color: var(--accent); }
+    .tab:focus-visible, .window img:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+    .panel[hidden] { display: none; }
+    .benefit { font-size: 0.95rem; color: var(--text); margin-top: 12px; }
+    .lightbox { border: none; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; margin: auto; }
+    .lightbox::backdrop { background: rgba(0,0,0,0.85); }
+    .lightbox img { max-width: 96vw; max-height: 90vh; width: auto; border-radius: 8px; cursor: zoom-out; }
+    .lightbox p { color: #cbd5e1; font-size: 0.85rem; text-align: center; margin-top: 8px; }
+    @media (max-width: 640px) {
+      .container { padding: 32px 16px; }
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+      .pricing, .launch, .plan, .addons { padding: 20px; }
+    }
     footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
   </style>
 </head>
@@ -80,6 +107,14 @@
         </a>
         <a class="btn btn-secondary" href="#descargas">Descargar instalador v2.7.1</a>
       </div>
+      <figure class="hero-shot">
+        <div class="window">
+          <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="assets/screenshots/01-pos-caja-offline.webp" width="1440" height="900" fetchpriority="high" tabindex="0" data-lightbox
+               alt="Caja de Tsol con un ticket de cuatro artículos por $896.00 listo para cobrar" />
+        </div>
+        <figcaption class="caption">Caja real de Tsol con un ticket de $896.00: cada venta se guarda primero en el equipo, así que puedes cobrar e imprimir aunque se caiga el internet y todo se sincroniza solo al volver la red.</figcaption>
+      </figure>
     </section>
 
     <section class="grid">
@@ -94,6 +129,49 @@
       <div class="card">
         <h3>CFDI 4.0 e Impresión Nativa</h3>
         <p>Facturación electrónica integrada e impresión térmica directa para tickets (ESC/POS) y etiquetas QR o códigos de barras (TSPL).</p>
+      </div>
+    </section>
+
+    <section id="vitrina" class="showcase">
+      <h2>Así se ve Tsol operando</h2>
+      <p class="note">Capturas reales de la aplicación con datos de demostración.</p>
+      <div class="tabs" role="tablist" aria-label="Pantallas de Tsol">
+        <button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">Caja POS offline</button>
+        <button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">Compras y retorno con merma</button>
+        <button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">Utilidad real por turno</button>
+        <button class="tab" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1">Adaptación por giro</button>
+        <button class="tab" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" tabindex="-1">Roles y auditoría</button>
+        <button class="tab" role="tab" id="tab-6" aria-controls="panel-6" aria-selected="false" tabindex="-1">Radar HQ multisucursal</button>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+        <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="assets/screenshots/01-pos-caja-offline.webp" width="1440" height="900" loading="lazy" tabindex="0" data-lightbox alt="Caja POS de Tsol con catálogo por categorías y ticket abierto" /></div>
+        <p class="benefit">Cobra, imprime y sigue vendiendo sin internet; al volver la red, las ventas suben sin duplicarse.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+        <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="assets/screenshots/02-compras-lote-retorno.webp" width="1440" height="900" loading="lazy" tabindex="0" data-lightbox alt="Recepción de pedido a crédito con inversión, venta proyectada y utilidad neta del lote" /></div>
+        <p class="benefit">Al recibir un pedido ves inversión, venta proyectada y utilidad neta del lote descontando la merma esperada.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+        <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="assets/screenshots/03-panel-utilidad-real.webp" width="1440" height="900" loading="lazy" tabindex="0" data-lightbox alt="Panel de control con ventas, utilidad bruta, gastos y utilidad neta del turno" /></div>
+        <p class="benefit">Ventas, costo, gastos y utilidad neta del turno en vivo, con los turnos abiertos a la vista.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
+        <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="assets/screenshots/04-selector-giros.webp" width="1440" height="900" loading="lazy" tabindex="0" data-lightbox alt="Selector de giro y subgiro al dar de alta una sucursal" /></div>
+        <p class="benefit">Eliges el giro de cada sucursal y Tsol muestra solo las herramientas que ese negocio usa.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" hidden>
+        <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="assets/screenshots/05-mazos-roles-auditoria.webp" width="1440" height="900" loading="lazy" tabindex="0" data-lightbox alt="Gestor de mazos de roles con permisos por módulo y nivel de riesgo" /></div>
+        <p class="benefit">Arma los permisos por rol: cada empleado ve solo lo que le toca, con el nivel de riesgo de cada módulo a la vista.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-6" aria-labelledby="tab-6" hidden>
+        <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="assets/screenshots/06-radar-hq-flota.webp" width="1440" height="900" loading="lazy" tabindex="0" data-lightbox alt="Radar de flota en la consola HQ con terminales por sucursal y botón para revocar" /></div>
+        <p class="benefit">Desde HQ ves cada terminal de cada sucursal con su último pulso, y puedes revocar una caja al instante.</p>
       </div>
     </section>
 
@@ -114,7 +192,7 @@
           <a class="btn btn-secondary" href="#descargas">Descargar gratis</a>
         </div>
 
-        <div class="plan featured">
+        <div class="plan featured" id="retail">
           <h3>Retail Esencial</h3>
           <div class="price">$390 <span>MXN / mes + IVA</span></div>
           <div class="setup">1 sucursal · Instalación única: $1,500 + IVA</div>
@@ -128,7 +206,7 @@
           <a class="btn btn-primary" href="https://wa.me/523141444696?text=Hola%2C%20quiero%20contratar%20el%20plan%20Retail%20Esencial%20de%20Tsol%20%28%24390%20MXN%2Fmes%20%2B%20IVA%29." target="_blank" rel="noopener">Contratar Retail Esencial</a>
         </div>
 
-        <div class="plan">
+        <div class="plan" id="multisucursal">
           <h3>Multisucursal</h3>
           <div class="price">$590 <span>MXN / mes base + IVA</span></div>
           <div class="setup">+$290 MXN/mes por sucursal adicional · Instalación base: $2,500 + IVA, +$500 por sucursal extra</div>
@@ -147,13 +225,13 @@
         <h3>Verticales especializadas</h3>
         <p class="note">Add-ons por organización, precios + IVA. Requieren al menos el plan Retail Esencial.</p>
         <div class="addon-list">
-          <div class="addon"><strong>Control de Obra</strong><span class="amount">+$1,200</span> <span class="note">MXN / mes</span><div class="note">Instalación: $4,500 + IVA</div></div>
+          <div class="addon" id="obra"><strong>Control de Obra</strong><span class="amount">+$1,200</span> <span class="note">MXN / mes</span><div class="note">Instalación: $4,500 + IVA</div></div>
           <div class="addon"><strong>Logística y Patios</strong><span class="amount">+$1,200</span> <span class="note">MXN / mes</span><div class="note">Instalación: $4,500 + IVA</div></div>
           <div class="addon"><strong>Bienes Raíces</strong><span class="amount">+$900</span> <span class="note">MXN / mes</span><div class="note">Instalación: $3,000 + IVA</div></div>
         </div>
       </div>
 
-      <div class="launch">
+      <div class="launch" id="piloto-10x12">
         <div>
           <div class="badge" style="display:inline-block;margin-bottom:8px;">Oferta de Lanzamiento · primeros 10 clientes piloto</div>
           <h3>Pago anual 10x12: pagas 10 meses y recibes 12</h3>
@@ -166,7 +244,7 @@
     </section>
 
     <section id="descargas" class="downloads">
-      <h2>Descarga Tsol v2.7.1</h2>
+      <h2 id="descarga">Descarga Tsol v2.7.1</h2>
       <div class="dl-list">
         <a class="btn btn-secondary" href="https://github.com/LeoDDV444/HADES_ERP_Releases/releases/download/v2.7.1/Tsol-Setup-2.7.1.exe">
           Windows 64-bit (.exe)
@@ -204,5 +282,44 @@
       <span>Soporte y Ventas: +52 314 144 4696</span>
     </footer>
   </div>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Captura ampliada">
+    <img alt="" />
+    <p>Toca la imagen o presiona Esc para cerrar</p>
+  </dialog>
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+      function select(tab, focus) {
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        });
+        if (focus) tab.focus();
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { select(t, false); });
+        t.addEventListener('keydown', function (e) {
+          var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (d) { e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length], true); }
+        });
+      });
+
+      var box = document.getElementById('lightbox');
+      var big = box.querySelector('img');
+      function open(img) {
+        big.src = img.currentSrc || img.src;
+        big.alt = img.alt;
+        if (box.showModal) box.showModal(); else window.open(big.src, '_blank', 'noopener');
+      }
+      document.querySelectorAll('[data-lightbox]').forEach(function (img) {
+        img.addEventListener('click', function () { open(img); });
+        img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); } });
+      });
+      box.addEventListener('click', function () { box.close(); });
+    })();
+  </script>
 </body>
 </html>
