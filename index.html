@@ -80,7 +80,25 @@
     .lightbox::backdrop { background: rgba(0,0,0,0.85); }
     .lightbox img { max-width: 96vw; max-height: 90vh; width: auto; border-radius: 8px; cursor: zoom-out; }
     .lightbox p { color: #cbd5e1; font-size: 0.85rem; text-align: center; margin-top: 8px; }
+    .router { margin: 8px 0 40px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .router > h2 { font-size: 1.4rem; margin-bottom: 4px; }
+    .giros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; }
+    .giro-opt { background: var(--bg); color: var(--muted); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; text-align: left; line-height: 1.3; }
+    .giro-opt small { display: block; font-weight: 400; font-size: 0.8rem; }
+    .giro-opt:hover { color: var(--text); border-color: var(--muted); }
+    .giro-opt[aria-selected="true"] { color: #052e16; background: var(--accent); border-color: var(--accent); }
+    .giro-opt:focus-visible, .dx-panel a:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+    .dx-panels { display: grid; }
+    .dx-panel { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 14px; }
+    .dx-panel.off { visibility: hidden; }
+    .dx-panel h3 { font-size: 1.05rem; }
+    .dx-panel ul { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.95rem; }
+    .dx-panel ul li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+    .dx-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
     @media (max-width: 640px) {
+      .giros { grid-template-columns: 1fr; }
+      .router { padding: 20px; }
+      .dx-actions .btn { flex: 1 1 100%; text-align: center; }
       .container { padding: 32px 16px; }
       .tabs { grid-template-columns: repeat(2, 1fr); }
       .pricing, .launch, .plan, .addons { padding: 20px; }
@@ -115,6 +133,56 @@
         </div>
         <figcaption class="caption">Caja real de Tsol con un ticket de $896.00: cada venta se guarda primero en el equipo, así que puedes cobrar e imprimir aunque se caiga el internet y todo se sincroniza solo al volver la red.</figcaption>
       </figure>
+    </section>
+
+    <section id="diagnostico-giro" class="router" aria-labelledby="dx-title">
+      <h2 id="dx-title">¿Dónde se atora hoy tu operación?</h2>
+      <p class="note">Elige tu caso y te mostramos qué resuelve Tsol v2.7.1 desde el primer día.</p>
+      <div class="giros" role="tablist" aria-label="Tipo de operación">
+        <button class="giro-opt" role="tab" id="giro-retail" aria-controls="dx-retail" aria-selected="true" data-giro="retail">Retail<small>1 sucursal</small></button>
+        <button class="giro-opt" role="tab" id="giro-multisucursal" aria-controls="dx-multisucursal" aria-selected="false" tabindex="-1" data-giro="multisucursal">Multisucursal<small>2+ cajas o tiendas</small></button>
+        <button class="giro-opt" role="tab" id="giro-obra" aria-controls="dx-obra" aria-selected="false" tabindex="-1" data-giro="obra">Control de Obra<small>y otros giros</small></button>
+      </div>
+      <div class="dx-panels">
+        <div class="dx-panel" role="tabpanel" id="dx-retail" aria-labelledby="giro-retail">
+          <h3>Lo que hoy deja de atorarse en tu tienda</h3>
+          <ul>
+            <li>Cobro e impresión de tickets aunque se caiga el internet.</li>
+            <li>Prorrateo de flete y merma al recibir lotes, con la utilidad del pedido a la vista.</li>
+            <li>Control de turno y utilidad neta real al cerrar caja.</li>
+          </ul>
+          <div class="dx-actions">
+            <a class="btn btn-primary" href="https://wa.me/523141444696?text=Hola%2C%20tengo%20una%20tienda%20de%201%20sucursal%20y%20quiero%20activar%20Tsol." target="_blank" rel="noopener">Hablar por WhatsApp</a>
+            <a class="btn btn-secondary" href="#vitrina" data-tab="tab-1">Ver la caja offline</a>
+            <a class="btn btn-secondary" href="#piloto-10x12">Ver oferta piloto 10x12</a>
+          </div>
+        </div>
+        <div class="dx-panel off" role="tabpanel" id="dx-multisucursal" aria-labelledby="giro-multisucursal" inert>
+          <h3>Lo que hoy deja de atorarse entre tus sucursales</h3>
+          <ul>
+            <li>Utilidad consolidada de todas tus sucursales sin hojas de cálculo.</li>
+            <li>Permisos por empleado con mazos de roles: cada quien ve solo lo que le toca.</li>
+            <li>Supervisión de cada terminal desde Radar HQ, con revocación al instante.</li>
+          </ul>
+          <div class="dx-actions">
+            <a class="btn btn-primary" href="https://wa.me/523141444696?text=Hola%2C%20tengo%20varias%20cajas%20o%20sucursales%20y%20quiero%20cotizar%20Tsol." target="_blank" rel="noopener">Hablar por WhatsApp</a>
+            <a class="btn btn-secondary" href="#vitrina" data-tab="tab-6">Ver Radar HQ</a>
+            <a class="btn btn-secondary" href="#multisucursal">Ver plan Multisucursal</a>
+          </div>
+        </div>
+        <div class="dx-panel off" role="tabpanel" id="dx-obra" aria-labelledby="giro-obra" inert>
+          <h3>Alcance real para obra y otros giros</h3>
+          <ul>
+            <li>Control operativo base: ventas, inventario, caja y cortes.</li>
+            <li>Presupuesto y partidas por obra.</li>
+            <li>Implementación guiada según el flujo de tu operación.</li>
+          </ul>
+          <div class="dx-actions">
+            <a class="btn btn-primary" href="https://wa.me/523141444696?text=Hola%2C%20quiero%20un%20diagn%C3%B3stico%20de%20Tsol%20para%20mi%20operaci%C3%B3n." target="_blank" rel="noopener">Pedir diagnóstico por WhatsApp</a>
+            <a class="btn btn-secondary" href="#obra">Ver Control de Obra</a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="grid">
@@ -319,6 +387,61 @@
         img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); } });
       });
       box.addEventListener('click', function () { box.close(); });
+    })();
+    (function () {
+      var KEY = 'tsol_utm', GKEY = 'tsol_giro', ss = null;
+      try { ss = window.sessionStorage; } catch (e) {}
+      function clean(v) { return String(v || '').replace(/[^\w.\-]/g, '').slice(0, 60); }
+      var q = new URLSearchParams(window.location.search), utm = {}, has = false;
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) {
+        var v = clean(q.get(k)); if (v) { utm[k] = v; has = true; }
+      });
+      try {
+        if (has) { if (ss) ss.setItem(KEY, JSON.stringify(utm)); }
+        else if (ss) { utm = JSON.parse(ss.getItem(KEY) || '{}') || {}; }
+      } catch (e) { utm = {}; }
+      var ref = [utm.utm_campaign, utm.utm_content].filter(Boolean).join('/') || utm.utm_source || 'directo';
+      var links = Array.prototype.slice.call(document.querySelectorAll('a[href*="wa.me/"], a[href*="api.whatsapp.com/"]'));
+      links.forEach(function (a) {
+        var u = new URL(a.href);
+        a.dataset.waBase = u.searchParams.get('text') || '';
+        u.searchParams.delete('text');
+        a.dataset.waUrl = u.origin + u.pathname;
+        a.dataset.waRest = u.searchParams.toString();
+      });
+      function tag(giro) {
+        links.forEach(function (a) {
+          var t = (a.dataset.waBase ? a.dataset.waBase + ' ' : '') + '[ref: ' + ref + ' | giro: ' + giro + ']';
+          a.href = a.dataset.waUrl + '?' + (a.dataset.waRest ? a.dataset.waRest + '&' : '') + 'text=' + encodeURIComponent(t).replace(/[!'()*]/g, function (c) { return '%' + c.charCodeAt(0).toString(16).toUpperCase(); });
+        });
+      }
+
+      var opts = Array.prototype.slice.call(document.querySelectorAll('.giro-opt'));
+      function pick(opt, focus) {
+        opts.forEach(function (o) {
+          var on = o === opt, p = document.getElementById(o.getAttribute('aria-controls'));
+          o.setAttribute('aria-selected', on ? 'true' : 'false');
+          o.tabIndex = on ? 0 : -1;
+          p.classList.toggle('off', !on);
+          if (on) p.removeAttribute('inert'); else p.setAttribute('inert', '');
+        });
+        try { if (ss) ss.setItem(GKEY, opt.dataset.giro); } catch (e) {}
+        tag(opt.dataset.giro);
+        if (focus) opt.focus();
+      }
+      opts.forEach(function (o, i) {
+        o.addEventListener('click', function () { pick(o, false); });
+        o.addEventListener('keydown', function (e) {
+          var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (d) { e.preventDefault(); pick(opts[(i + d + opts.length) % opts.length], true); }
+        });
+      });
+      var saved = null; try { saved = ss && ss.getItem(GKEY); } catch (e) {}
+      pick(document.querySelector('.giro-opt[data-giro="' + clean(saved) + '"]') || opts[0], false);
+
+      document.querySelectorAll('[data-tab]').forEach(function (a) {
+        a.addEventListener('click', function () { var t = document.getElementById(a.dataset.tab); if (t) t.click(); });
+      });
     })();
   </script>
 </body>
