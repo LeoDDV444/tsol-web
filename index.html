@@ -6,7 +6,7 @@
   <title>Tsol — Punto de Venta y Gestión Offline-First</title>
   <meta name="description" content="Tsol · Punto de venta y ERP offline-first para comercios en México: ventas, inventario, cortes de caja y CFDI 4.0, aunque se caiga el internet." />
   <meta property="og:title" content="Tsol · Punto de venta y ERP" />
-  <meta property="og:description" content="Tu caja nunca se detiene, aunque se caiga el internet. Plan Gratis offline y planes con nube desde $390 MXN/mes + IVA." />
+  <meta property="og:description" content="Tu caja nunca se detiene, aunque se caiga el internet. Plan Gratis local ($0 MXN) y planes con nube y CFDI desde $699 MXN/mes + IVA." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Tsol" />
   <style>
@@ -110,7 +110,7 @@
   <div class="container">
     <header>
       <div class="brand">Tsol</div>
-      <span class="badge">v2.8.3 Disponible</span>
+      <span class="badge">v2.8.4 Disponible</span>
     </header>
 
     <section class="hero">
@@ -123,7 +123,7 @@
         <a class="btn btn-primary" href="https://wa.me/523141444696?text=Hola%2C%20me%20interesa%20activar%20Tsol%20para%20mi%20negocio." target="_blank" rel="noopener">
           Activar licencia por WhatsApp
         </a>
-        <a class="btn btn-secondary" href="#descargas">Descargar instalador v2.8.3</a>
+        <a class="btn btn-secondary" href="#descargas">Descargar instalador v2.8.4</a>
       </div>
       <figure class="hero-shot">
         <div class="window">
@@ -154,7 +154,7 @@
           <div class="dx-actions">
             <a class="btn btn-primary" href="https://wa.me/523141444696?text=Hola%2C%20tengo%20una%20tienda%20de%201%20sucursal%20y%20quiero%20activar%20Tsol." target="_blank" rel="noopener">Hablar por WhatsApp</a>
             <a class="btn btn-secondary" href="#vitrina" data-tab="tab-1">Ver la caja offline</a>
-            <a class="btn btn-secondary" href="#piloto-10x12">Ver oferta piloto 10x12</a>
+            <a class="btn btn-secondary" href="#basico">Ver plan Básico</a>
           </div>
         </div>
         <div class="dx-panel off" role="tabpanel" id="dx-multisucursal" aria-labelledby="giro-multisucursal" inert>
@@ -167,7 +167,7 @@
           <div class="dx-actions">
             <a class="btn btn-primary" href="https://wa.me/523141444696?text=Hola%2C%20tengo%20varias%20cajas%20o%20sucursales%20y%20quiero%20cotizar%20Tsol." target="_blank" rel="noopener">Hablar por WhatsApp</a>
             <a class="btn btn-secondary" href="#vitrina" data-tab="tab-6">Ver Radar HQ</a>
-            <a class="btn btn-secondary" href="#multisucursal">Ver plan Multisucursal</a>
+            <a class="btn btn-secondary" href="#pro">Ver plan Pro</a>
           </div>
         </div>
         <div class="dx-panel off" role="tabpanel" id="dx-obra" aria-labelledby="giro-obra" inert>
@@ -179,7 +179,7 @@
           </ul>
           <div class="dx-actions">
             <a class="btn btn-primary" href="https://wa.me/523141444696?text=Hola%2C%20quiero%20un%20diagn%C3%B3stico%20de%20Tsol%20para%20mi%20operaci%C3%B3n." target="_blank" rel="noopener">Pedir diagnóstico por WhatsApp</a>
-            <a class="btn btn-secondary" href="#obra">Ver Control de Obra</a>
+            <a class="btn btn-secondary" href="#pro">Ver plan Pro (Obra)</a>
           </div>
         </div>
       </div>
@@ -245,82 +245,73 @@
 
     <section id="precios" class="plans-section">
       <h2>Planes y precios</h2>
-      <p class="note">Precios en pesos mexicanos (MXN) más IVA. Pago estándar por transferencia SPEI.</p>
+      <p class="note">Precios en pesos mexicanos (MXN) más IVA. Pago mensual o anual (ahorras 2 meses en anual). Pago estándar por transferencia SPEI.</p>
 
       <div class="plans">
-        <div class="plan">
-          <h3>Gratis (Offline-Local)</h3>
-          <div class="price">$0 <span>MXN / mes</span></div>
+        <div class="plan" id="gratis">
+          <h3>Gratis local (FREE_LOCAL)</h3>
+          <div class="price">$0 <span>MXN</span></div>
+          <div class="setup">Sin costo · uso local permanente</div>
           <ul>
-            <li>1 sucursal y 1 caja</li>
-            <li>1 giro retail básico</li>
-            <li>100% local en tu equipo (SQLite offline)</li>
-            <li>Sin nube ni soporte directo</li>
+            <li>1 sucursal en 1 equipo principal local</li>
+            <li>100% offline-first (SQLite en tu equipo)</li>
+            <li>Ventas, inventario y cortes de caja locales</li>
+            <li>Sin nube ni CFDI</li>
           </ul>
           <a class="btn btn-secondary" href="#descargas">Descargar gratis</a>
         </div>
 
-        <div class="plan featured" id="retail">
-          <h3>Retail Esencial</h3>
-          <div class="price">$390 <span>MXN / mes + IVA</span></div>
-          <div class="setup">1 sucursal · Instalación única: $1,500 + IVA</div>
+        <div class="plan featured" id="basico">
+          <h3>Básico</h3>
+          <div class="price">$699 <span>MXN / mes + IVA</span></div>
+          <div class="setup">o $6,990 MXN / año + IVA</div>
           <ul>
-            <li>Sincronización en la nube</li>
-            <li>App ejecutiva móvil (HQ)</li>
-            <li>CFDI 4.0 con PAC propio (BYOPAC)</li>
-            <li>API base</li>
-            <li>IA local o con llave propia (BYOK)</li>
+            <li>Hasta 2 sucursales</li>
+            <li>2 cajas POS por sucursal</li>
+            <li>Sincronización en la nube y consola HQ</li>
+            <li>Facturación CFDI 4.0</li>
+            <li>2 GB de almacenamiento</li>
           </ul>
-          <a class="btn btn-primary" href="https://wa.me/523141444696?text=Hola%2C%20quiero%20contratar%20el%20plan%20Retail%20Esencial%20de%20Tsol%20%28%24390%20MXN%2Fmes%20%2B%20IVA%29." target="_blank" rel="noopener">Contratar Retail Esencial</a>
+          <a class="btn btn-primary" href="https://wa.me/523141444696?text=Hola%2C%20quiero%20contratar%20el%20plan%20B%C3%A1sico%20de%20Tsol%20%28%24699%20MXN%2Fmes%20o%20%246%2C990%2Fa%C3%B1o%20%2B%20IVA%29." target="_blank" rel="noopener">Contratar plan Básico</a>
         </div>
 
-        <div class="plan" id="multisucursal">
-          <h3>Multisucursal</h3>
-          <div class="price">$590 <span>MXN / mes base + IVA</span></div>
-          <div class="setup">+$290 MXN/mes por sucursal adicional · Instalación base: $2,500 + IVA, +$500 por sucursal extra</div>
+        <div class="plan" id="pro">
+          <h3>Pro</h3>
+          <div class="price">$1,499 <span>MXN / mes + IVA</span></div>
+          <div class="setup">o $14,990 MXN / año + IVA</div>
           <ul>
-            <li>Todo lo de Retail Esencial</li>
-            <li>Consolidación multisucursal</li>
-            <li>Traspasos entre sucursales</li>
-            <li>Catálogos compartidos</li>
-            <li>Ejemplo: 2 sucursales $880 · 3 sucursales $1,170 (+ IVA)</li>
+            <li>Hasta 4 sucursales</li>
+            <li>5 cajas POS por sucursal</li>
+            <li>Sincronización en la nube y CFDI 4.0</li>
+            <li>Verticales: Obra, Inmobiliaria y Producción</li>
+            <li>10 GB de almacenamiento</li>
           </ul>
-          <a class="btn btn-secondary" href="https://wa.me/523141444696?text=Hola%2C%20quiero%20cotizar%20el%20plan%20Multisucursal%20de%20Tsol." target="_blank" rel="noopener">Cotizar Multisucursal</a>
+          <a class="btn btn-secondary" href="https://wa.me/523141444696?text=Hola%2C%20quiero%20contratar%20el%20plan%20Pro%20de%20Tsol%20%28%241%2C499%20MXN%2Fmes%20o%20%2414%2C990%2Fa%C3%B1o%20%2B%20IVA%29." target="_blank" rel="noopener">Contratar plan Pro</a>
         </div>
       </div>
 
-      <div class="addons">
-        <h3>Verticales especializadas</h3>
-        <p class="note">Add-ons por organización, precios + IVA. Requieren al menos el plan Retail Esencial.</p>
-        <div class="addon-list">
-          <div class="addon" id="obra"><strong>Control de Obra</strong><span class="amount">+$1,200</span> <span class="note">MXN / mes</span><div class="note">Instalación: $4,500 + IVA</div></div>
-          <div class="addon"><strong>Logística y Patios</strong><span class="amount">+$1,200</span> <span class="note">MXN / mes</span><div class="note">Instalación: $4,500 + IVA</div></div>
-          <div class="addon"><strong>Bienes Raíces</strong><span class="amount">+$900</span> <span class="note">MXN / mes</span><div class="note">Instalación: $3,000 + IVA</div></div>
-        </div>
-      </div>
-
-      <div class="launch" id="piloto-10x12">
+      <div class="launch" id="sucursal-adicional">
         <div>
-          <div class="badge" style="display:inline-block;margin-bottom:8px;">Oferta de Lanzamiento · primeros 10 clientes piloto</div>
-          <h3>Pago anual 10x12: pagas 10 meses y recibes 12</h3>
-          <p class="note">Además, precio de lista congelado por 24 meses en el plan contratado. No acumulable con otros descuentos; la instalación se cobra aparte.</p>
+          <div class="badge" style="display:inline-block;margin-bottom:8px;">Crecimiento bajo demanda</div>
+          <h3>Sucursal adicional</h3>
+          <p class="note"><strong>$299 MXN / mes + IVA</strong> o <strong>$2,990 MXN / año + IVA</strong> por cada sucursal extra sobre tu plan Básico o Pro.</p>
         </div>
-        <a class="btn btn-primary" href="https://wa.me/523141444696?text=Hola%2C%20quiero%20aprovechar%20la%20Oferta%20de%20Lanzamiento%20de%20Tsol%20%28pago%20anual%2010x12%29." target="_blank" rel="noopener">
-          Contratar ahora (314 144 4696)
+        <a class="btn btn-primary" href="https://wa.me/523141444696?text=Hola%2C%20quiero%20cotizar%20sucursales%20adicionales%20en%20Tsol%20%28%24299%20MXN%2Fmes%20o%20%242%2C990%2Fa%C3%B1o%20%2B%20IVA%29." target="_blank" rel="noopener">
+          Cotizar por WhatsApp (314 144 4696)
         </a>
       </div>
     </section>
 
     <section id="descargas" class="downloads">
-      <h2 id="descarga">Descarga Tsol v2.8.3</h2>
+      <h2 id="descarga">Descarga Tsol v2.8.4</h2>
       <div class="dl-list">
-        <a class="btn btn-secondary" href="https://github.com/LeoDDV444/HADES_ERP_Releases/releases/download/v2.8.3/Tsol-Setup-2.8.3.exe">
+        <a class="btn btn-secondary" href="https://github.com/LeoDDV444/HADES_ERP_Releases/releases/download/v2.8.4/Tsol-Setup-2.8.4.exe">
           Windows 64-bit (.exe)
         </a>
-        <a class="btn btn-secondary" href="https://github.com/LeoDDV444/HADES_ERP_Releases/releases/download/v2.8.3/Tsol-2.8.3-amd64.deb">
+        <a class="btn btn-secondary" href="https://github.com/LeoDDV444/HADES_ERP_Releases/releases/download/v2.8.4/Tsol-2.8.4-amd64.deb">
           Linux Debian/Ubuntu/Mint (.deb)
         </a>
-        <a class="btn btn-secondary" href="https://github.com/LeoDDV444/HADES_ERP_Releases/releases/download/v2.8.3/Tsol-2.8.3-x86_64.AppImage">
+        <a class="btn btn-secondary" href="https://github.com/LeoDDV444/HADES_ERP_Releases/releases/download/v2.8.4/Tsol-2.8.4-x86_64.AppImage">
           Linux Portable (.AppImage)
         </a>
       </div>
